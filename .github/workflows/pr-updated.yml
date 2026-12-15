@@ -12,6 +12,11 @@ jobs:
     timeout-minutes: 3
     if: "! startsWith(github.head_ref, 'release/')"
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - uses: actions/labeler@v2
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
@@ -22,6 +27,11 @@ jobs:
     timeout-minutes: 3
     if: github.event.pull_request.head.user.id == github.event.pull_request.base.user.id
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - uses: technote-space/load-config-action@v1
         with:
           CONFIG_FILENAME: workflow-settings.json, workflow-details.json
@@ -40,6 +50,11 @@ jobs:
     timeout-minutes: 3
     if: "github.event.pull_request.head.user.id == github.event.pull_request.base.user.id && startsWith(github.head_ref, 'release/') && ! startsWith(github.head_ref, 'release/v')"
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - uses: technote-space/load-config-action@v1
         with:
           CONFIG_FILENAME: workflow-settings.json, workflow-details.json
@@ -55,6 +70,11 @@ jobs:
     timeout-minutes: 3
     if: "github.event.action == 'synchronize' && github.event.pull_request.head.user.id == github.event.pull_request.base.user.id && startsWith(github.head_ref, 'release/')"
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - uses: technote-space/load-config-action@v1
         with:
           CONFIG_FILENAME: workflow-settings.json, workflow-details.json
@@ -97,6 +117,11 @@ jobs:
     timeout-minutes: 3
     if: "github.event.pull_request.head.user.id == github.event.pull_request.base.user.id && startsWith(github.head_ref, 'release/')"
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - name: Set running flag
         run: echo "RUNNING=1" >> $GITHUB_ENV
       - name: Set running flag
